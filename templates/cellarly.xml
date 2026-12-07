@@ -32,8 +32,12 @@ Free software under the AGPL-3.0. Source code: https://gitlab.com/coderoftime/ce
   <Requires/>
   <License>AGPL-3.0</License>
   <Beta>true</Beta>
-  <Date>2026-11-30</Date>
-  <Changes>1.0.0-rc.1 (2026-11-30)&#xD;
+  <Date>2026-12-07</Date>
+  <Changes>1.0.0-rc.2 (2026-12-07)&#xD;
+- A phone can take a label photo with its camera again, where 1.0.0-rc.1 only let Chrome on Android 13 and later choose one: on a wine's sheet, and when scanning a label without the live camera picture, as over plain http. A phone now has one button to take a photo and another to choose one.&#xD;
+- Security: vue-i18n 11.4.26, past two advisories in a part of it Cellarly doesn't use, so 1.0.0-rc.1 was not affected.&#xD;
+&#xD;
+1.0.0-rc.1 (2026-11-30)&#xD;
 - The first release candidate for 1.0.0. When 1.0.0 is out, change this container's Repository to the :1 tag to stay on stable releases; :beta goes on to the next pre-releases.&#xD;
 - Shared cellars: the admin creates and names cellars and puts household members in them, as Can change or Can look; one person can be in several, and anyone who can change a cellar can invite into it with a link. Everyone in a cellar sees its bottles, history, wishlist and label photos, photos from before the upgrade included. History shows who did what. Everyone can rate, with notes only they see.&#xD;
 - Admin page: mail status with a test mail, a warning when daily backups fail (also a mark in the account menu), deleting old backups, and removing catalog entries nobody uses.&#xD;
