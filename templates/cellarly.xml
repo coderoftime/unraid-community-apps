@@ -33,61 +33,71 @@ Free software under the AGPL-3.0. Source code: https://gitlab.com/coderoftime/ce
   <License>AGPL-3.0</License>
   <Beta>true</Beta>
   <Date>2026-12-07</Date>
-  <Changes>1.0.0-rc.2 (2026-12-07)&#xD;
-- A phone can take a label photo with its camera again, where 1.0.0-rc.1 only let Chrome on Android 13 and later choose one: on a wine's sheet, and when scanning a label without the live camera picture, as over plain http. A phone now has one button to take a photo and another to choose one.&#xD;
-- Security: vue-i18n 11.4.26, past two advisories in a part of it Cellarly doesn't use, so 1.0.0-rc.1 was not affected.&#xD;
-&#xD;
-1.0.0-rc.1 (2026-11-30)&#xD;
-- The first release candidate for 1.0.0. When 1.0.0 is out, change this container's Repository to the :1 tag to stay on stable releases; :beta goes on to the next pre-releases.&#xD;
-- Shared cellars: the admin creates and names cellars and puts household members in them, as Can change or Can look; one person can be in several, and anyone who can change a cellar can invite into it with a link. Everyone in a cellar sees its bottles, history, wishlist and label photos, photos from before the upgrade included. History shows who did what. Everyone can rate, with notes only they see.&#xD;
-- Admin page: mail status with a test mail, a warning when daily backups fail (also a mark in the account menu), deleting old backups, and removing catalog entries nobody uses.&#xD;
-- Settings: change your name and email, or delete your account.&#xD;
-- After laying down or booking out, the page says what happened, and a book-out can be undone for a few seconds. Rate a wine right after drinking it.&#xD;
-- Back on a phone closes the open sheet; sheets ask before throwing away what you typed. The cellar search ignores accents.&#xD;
-- Security: easily guessed passwords are refused, log lines can't be forged for fail2ban, and one account can no longer slow Cellarly down for everyone.&#xD;
-- Upgrading: the first start migrates the database, after a backup in the backups folder of the data path; it needs free space of about three times the database there, or it refuses and changes nothing. With many label photos it can take minutes, during which the WebUI doesn't open; don't stop the container meanwhile. Afterwards every account keeps its own cellar; put household members together on the Admin page (two filled cellars can't be combined). To go back to 1.0.0-beta.9, stop the container, put that backup in place of cellarly.db by hand, as https://gitlab.com/coderoftime/cellarly/-/blob/main/docs/backups.md#rolling-back shows, then set Repository to registry.gitlab.com/coderoftime/cellarly:1.0.0-beta.9. Not on the Admin page: a restore there migrates it again. What was done since is lost. A weak Admin password creates no admin; the log says why.&#xD;
-&#xD;
-1.0.0-beta.9 (2026-11-16)&#xD;
-- Security: a password-reset link stops working once the password changes or the account is deactivated, a deactivated account stays signed out, and the demo account can't be made an admin.&#xD;
-- Limits per account, far above any real cellar, so one account or the public demo can't slow Cellarly down for everyone. Going past one says which.&#xD;
-- A bottle tapped in the rack opens on its own vintage, and in 3D a compartment with several wines lists them. Booking out of a cabinet takes the bottle from the compartment it came from.&#xD;
-- A page whose session has ended goes to the sign-in page instead of asking to try again.&#xD;
-- Upgrading: new database files are readable by their owner alone. For a database in your appdata folder from an earlier release, stop the container and run chmod 600 on cellarly.db* in that folder.&#xD;
-&#xD;
-1.0.0-beta.8 (2026-11-16)&#xD;
-- The photo of a label you scan is kept and shows on the wine. Add, replace or remove one later on the wine's detail sheet. Only you see it, and it is kept in the database, so backups hold it.&#xD;
-- Take bottles out for now, for a party, then put back what is left or book it out as drunk. They keep their place meanwhile, and a "Taken out" chip finds them.&#xD;
-- See when a vintage's bottles were bought and what they cost, and correct a purchase's date and price.&#xD;
-- Moving bottles no longer mixes up their prices and purchase dates, and the history shows each entry under the day it happened where you are.&#xD;
-- Shorter notes on what goes to Google Gemini; what to do when it can't answer is in Cellarly's docs.&#xD;
-- The image is built again only when Debian or Node.js bring fixes, so Unraid no longer offers updates that change nothing.&#xD;
-- Upgrading: the first start migrates the database, after a backup in the backups folder of the data path. To go back to 1.0.0-beta.7, restore that backup.&#xD;
-&#xD;
-1.0.0-beta.7 (2026-11-10)&#xD;
-- A sign-in ends after 30 days without use (Session idle days), and everyone signs in once more after this upgrade.&#xD;
-- Registration open set to false takes no more registrations. The admin's account button shows how many are waiting.&#xD;
-- Type a drinking window by hand. "Enhance with AI" only fills empty fields, which Save keeps and Cancel drops.&#xD;
-- Countries in your language, messages that say why a sign-in or Gemini failed, and keyboard and screen-reader fixes.&#xD;
-- The Docker page shows the container as healthy. An admin that an empty Admin email left without an address gets one on the next start: the address set, or admin@localhost.&#xD;
-- Upgrading: a cleared Secure cookie field now keeps the cookie Secure; set it to false to sign in over http:// from another device.&#xD;
-- Upgrading: clear Trusted proxies if it says 172.17.0.0/16. To count visitors behind a proxy, put the proxy and Cellarly on a custom network with a fixed IP for the proxy, list that IP, and point the proxy at Cellarly by its container name (Behind a reverse proxy in Cellarly's README).&#xD;
-- Upgrading: over plain http://, a proxy that does not pass the Host header on as the browser sent it, port included, such as Nginx Proxy Manager on a port other than 80, gets every sign-in refused until it is set up as that page says.&#xD;
-- Upgrading: reset mail goes only over TLS or STARTTLS unless SMTP allow plaintext is true, and SMTP secure true now means TLS from the first byte, so use it with port 465, not 587.&#xD;
-&#xD;
-1.0.0-beta.6 (2026-11-05)&#xD;
-- Backups on the Admin page: download the database, or restore one.&#xD;
-- A daily backup into the data folder, keeping the newest 14.&#xD;
-- Export your bottles, wishlist, ratings and history as CSV from Settings.&#xD;
-- Readable label on the red confirm buttons.&#xD;
-&#xD;
-1.0.0-beta.5 (2026-11-04)&#xD;
-- "Look up price &amp; ratings" now answers in 10 to 25 seconds instead of timing out.&#xD;
-&#xD;
-1.0.0-beta.4 (2026-11-04)&#xD;
-- Look up a wine's market price and critic scores (needs a paid Gemini key).&#xD;
-- An estimated cellar worth in Statistics.&#xD;
-&#xD;
-Full history: https://gitlab.com/coderoftime/cellarly/-/blob/main/CHANGELOG.md</Changes>
+  <Changes>
+### 1.0.0-rc.2 (2026-12-07)
+
+- A phone can take a label photo with its camera again, where 1.0.0-rc.1 only let Chrome on Android 13 and later choose one: on a wine's sheet, and when scanning a label without the live camera picture, as over plain http. A phone now has one button to take a photo and another to choose one.
+- Security: vue-i18n 11.4.26, past two advisories in a part of it Cellarly doesn't use, so 1.0.0-rc.1 was not affected.
+
+### 1.0.0-rc.1 (2026-11-30)
+
+- The first release candidate for 1.0.0. When 1.0.0 is out, change this container's Repository to the :1 tag to stay on stable releases; :beta goes on to the next pre-releases.
+- Shared cellars: the admin creates and names cellars and puts household members in them, as Can change or Can look; one person can be in several, and anyone who can change a cellar can invite into it with a link. Everyone in a cellar sees its bottles, history, wishlist and label photos, photos from before the upgrade included. History shows who did what. Everyone can rate, with notes only they see.
+- Admin page: mail status with a test mail, a warning when daily backups fail (also a mark in the account menu), deleting old backups, and removing catalog entries nobody uses.
+- Settings: change your name and email, or delete your account.
+- After laying down or booking out, the page says what happened, and a book-out can be undone for a few seconds. Rate a wine right after drinking it.
+- Back on a phone closes the open sheet; sheets ask before throwing away what you typed. The cellar search ignores accents.
+- Security: easily guessed passwords are refused, log lines can't be forged for fail2ban, and one account can no longer slow Cellarly down for everyone.
+- Upgrading: the first start migrates the database, after a backup in the backups folder of the data path; it needs free space of about three times the database there, or it refuses and changes nothing. With many label photos it can take minutes, during which the WebUI doesn't open; don't stop the container meanwhile. Afterwards every account keeps its own cellar; put household members together on the Admin page (two filled cellars can't be combined). To go back to 1.0.0-beta.9, stop the container, put that backup in place of cellarly.db by hand, as https://gitlab.com/coderoftime/cellarly/-/blob/main/docs/backups.md#rolling-back shows, then set Repository to registry.gitlab.com/coderoftime/cellarly:1.0.0-beta.9. Not on the Admin page: a restore there migrates it again. What was done since is lost. A weak Admin password creates no admin; the log says why.
+
+### 1.0.0-beta.9 (2026-11-16)
+
+- Security: a password-reset link stops working once the password changes or the account is deactivated, a deactivated account stays signed out, and the demo account can't be made an admin.
+- Limits per account, far above any real cellar, so one account or the public demo can't slow Cellarly down for everyone. Going past one says which.
+- A bottle tapped in the rack opens on its own vintage, and in 3D a compartment with several wines lists them. Booking out of a cabinet takes the bottle from the compartment it came from.
+- A page whose session has ended goes to the sign-in page instead of asking to try again.
+- Upgrading: new database files are readable by their owner alone. For a database in your appdata folder from an earlier release, stop the container and run chmod 600 on cellarly.db* in that folder.
+
+### 1.0.0-beta.8 (2026-11-16)
+
+- The photo of a label you scan is kept and shows on the wine. Add, replace or remove one later on the wine's detail sheet. Only you see it, and it is kept in the database, so backups hold it.
+- Take bottles out for now, for a party, then put back what is left or book it out as drunk. They keep their place meanwhile, and a "Taken out" chip finds them.
+- See when a vintage's bottles were bought and what they cost, and correct a purchase's date and price.
+- Moving bottles no longer mixes up their prices and purchase dates, and the history shows each entry under the day it happened where you are.
+- Shorter notes on what goes to Google Gemini; what to do when it can't answer is in Cellarly's docs.
+- The image is built again only when Debian or Node.js bring fixes, so Unraid no longer offers updates that change nothing.
+- Upgrading: the first start migrates the database, after a backup in the backups folder of the data path. To go back to 1.0.0-beta.7, restore that backup.
+
+### 1.0.0-beta.7 (2026-11-10)
+
+- A sign-in ends after 30 days without use (Session idle days), and everyone signs in once more after this upgrade.
+- Registration open set to false takes no more registrations. The admin's account button shows how many are waiting.
+- Type a drinking window by hand. "Enhance with AI" only fills empty fields, which Save keeps and Cancel drops.
+- Countries in your language, messages that say why a sign-in or Gemini failed, and keyboard and screen-reader fixes.
+- The Docker page shows the container as healthy. An admin that an empty Admin email left without an address gets one on the next start: the address set, or admin@localhost.
+- Upgrading: a cleared Secure cookie field now keeps the cookie Secure; set it to false to sign in over http:// from another device.
+- Upgrading: clear Trusted proxies if it says 172.17.0.0/16. To count visitors behind a proxy, put the proxy and Cellarly on a custom network with a fixed IP for the proxy, list that IP, and point the proxy at Cellarly by its container name (Behind a reverse proxy in Cellarly's README).
+- Upgrading: over plain http://, a proxy that does not pass the Host header on as the browser sent it, port included, such as Nginx Proxy Manager on a port other than 80, gets every sign-in refused until it is set up as that page says.
+- Upgrading: reset mail goes only over TLS or STARTTLS unless SMTP allow plaintext is true, and SMTP secure true now means TLS from the first byte, so use it with port 465, not 587.
+
+### 1.0.0-beta.6 (2026-11-05)
+
+- Backups on the Admin page: download the database, or restore one.
+- A daily backup into the data folder, keeping the newest 14.
+- Export your bottles, wishlist, ratings and history as CSV from Settings.
+- Readable label on the red confirm buttons.
+
+### 1.0.0-beta.5 (2026-11-04)
+
+- "Look up price &amp; ratings" now answers in 10 to 25 seconds instead of timing out.
+
+### 1.0.0-beta.4 (2026-11-04)
+
+- Look up a wine's market price and critic scores (needs a paid Gemini key).
+- An estimated cellar worth in Statistics.
+
+Full history: https://gitlab.com/coderoftime/cellarly/-/blob/main/CHANGELOG.md
+</Changes>
   <Screenshot>https://raw.githubusercontent.com/coderoftime/unraid-community-apps/main/screenshots/cellarly/list-view.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/coderoftime/unraid-community-apps/main/screenshots/cellarly/rack-3d.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/coderoftime/unraid-community-apps/main/screenshots/cellarly/wine-detail.png</Screenshot>
