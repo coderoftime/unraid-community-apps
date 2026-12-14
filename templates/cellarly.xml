@@ -32,8 +32,15 @@ Free software under the AGPL-3.0. Source code: https://gitlab.com/coderoftime/ce
   <Requires/>
   <License>AGPL-3.0</License>
   <Beta>true</Beta>
-  <Date>2026-12-07</Date>
+  <Date>2026-12-14</Date>
   <Changes>
+### 1.0.0-rc.3 (2026-12-14)
+
+- Wines without a vintage, such as most Champagne: choose NV where the years are offered, or tick "No year on the label: a non-vintage wine" under Other year. Such a wine shows as NV, comes after every year, and has its drinking window typed in. Bottles filed under a made-up year before stay under it.
+- Find a wine and the wishlist's "Bought it" ask for the year where the wine is shown, with no second step, and a year typed under Other year counts once it is complete, without "Set". With no year chosen, a wish is for any vintage.
+- A year of the drinking window the browser can't read, such as "2030-", is refused instead of being saved as no year.
+- Upgrading: the first start migrates the database, after a backup in the backups folder of the data path; it needs free space of about three times the database there, or it refuses and changes nothing. With many label photos it can take minutes, during which the WebUI doesn't open; don't stop the container meanwhile. To go back to 1.0.0-rc.2, stop the container, put that backup in place of cellarly.db by hand, as https://gitlab.com/coderoftime/cellarly/-/blob/main/docs/backups.md#rolling-back shows, then set Repository to registry.gitlab.com/coderoftime/cellarly:1.0.0-rc.2, and back to :beta once a fixed release is out. Not on the Admin page: a restore there migrates it again. What was done since is lost.
+
 ### 1.0.0-rc.2 (2026-12-07)
 
 - A phone can take a label photo with its camera again, where 1.0.0-rc.1 only let Chrome on Android 13 and later choose one: on a wine's sheet, and when scanning a label without the live camera picture, as over plain http. A phone now has one button to take a photo and another to choose one.
